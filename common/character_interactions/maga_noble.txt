@@ -15,7 +15,7 @@ grant_baron_rank_interaction = {
         scope:actor = {
             OR = {                    
                 has_government = meritocratic_government
-                has_government = celestial_government   # 新增天朝制
+                has_government = celestial_government  # 新增天朝制
             }
             highest_held_title_tier >= tier_empire
             is_independent_ruler = yes

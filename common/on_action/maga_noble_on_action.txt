@@ -1,8 +1,4 @@
-on_death = {
-    on_actions = {
-        noble_rank_inheritance_on_action = yes
-    }
-}
+﻿on_death = {on_actions = {noble_rank_inheritance_on_action = yes} }
 
 noble_rank_inheritance_on_action = {
     trigger = {
@@ -15,40 +11,105 @@ noble_rank_inheritance_on_action = {
             has_trait = noble_title_rank_5
         }
         is_ruler = yes
-        
-        # 必须有儿子
-        any_child = {
-            is_male = yes
-            is_alive = yes
-        }
     }
     
     effect = {
+        # deceased_noble 是去世贵族
         save_scope_as = deceased_noble
-        
-        # 找到最年长的儿子作为继承人
-        ordered_child = {
-            limit = {
-                is_male = yes
-                is_alive = yes
+        # 作为标志位 表示已经找到了继承对象
+        remove_variable = noble_inheritance_completed
+
+        # 【第一阶：子继】用 birth_date 精确排序（长子优先）
+        if = {
+            limit = { 
+                NOT = { has_variable = noble_inheritance_completed } 
+                }
+            ordered_child = {
+                limit = {is_male = yes is_alive = yes}
+                order_by = age
+                position = 0
+                save_scope_as = noble_heir
             }
-            order_by = age
-            position = 0
-            save_scope_as = noble_heir
+            if = {
+                limit = {exists = scope:noble_heir}
+                root = {
+                    #  刷新标准位
+                    set_variable = { name = noble_inheritance_completed value = yes } 
+                }
+            }
+        }
+
+
+        # 【第二阶：兄终弟及】兄弟按出生日期排序
+        if = {
+            limit = { 
+                NOT = { has_variable = noble_inheritance_completed }
+                }
+             debug_log = "第二阶开始"
+            # 兄弟判断
+            ordered_sibling = {
+                limit = {is_male = yes is_alive = yes}
+                order_by = age
+                position = 0
+                save_scope_as = noble_heir
+            }
+            if = {
+                limit = {exists = scope:noble_heir}
+                root = {
+                    #  刷新标准位
+                    set_variable = { name = noble_inheritance_completed value = yes } 
+                }
+            }
+        }
+
+        # 【第三阶：叔伯继承】父亲的兄弟（按出生日期排序）
+        # 作用域流转: deceased_noble → father → [father的兄弟]
+
+        if = {
+            limit = { 
+                NOT = { has_variable = noble_inheritance_completed }
+                exists = father
+            }
+            father = {
+                ordered_sibling = {
+                    limit = { is_male = yes is_alive = yes }
+                    order_by = age  # ✅ 叔伯中出生最早的（即伯父）优先
+                    position = 0
+                    save_scope_as = noble_heir
+                }
+            }
+            if = { 
+                limit = { exists = scope:noble_heir} 
+                root = { set_variable = { name = noble_inheritance_completed value = yes } } 
+            }
+        }
+
+        # 【第四阶：曾叔伯继承】祖父的兄弟
+        # 作用域深度: deceased_noble → father → father(祖父)
+        if = {
+            limit = { 
+                NOT = { has_variable = noble_inheritance_completed }
+                exists = father
+                father = { exists = father }
+            }
+            father = {
+                father = {
+                    ordered_sibling = {
+                        limit = { is_male = yes is_alive = yes }
+                        order_by = birth_date  
+                        position = 0
+                        save_scope_as = noble_heir
+                    }
+                }
+            }
+            if = { 
+                limit = { exists = scope:noble_heir } 
+                root = { root = { set_variable = { name = noble_inheritance_completed value = yes } } } 
+            }
         }
         
-        # 如果有同龄的儿子，优先长子
-        ordered_child = {
-            limit = {
-                is_male = yes
-                is_alive = yes
-                age = scope:noble_heir.age
-            }
-            order_by = birth_order
-            position = 0
-            save_scope_as = noble_heir
-        }
-        
+
+
         # 如果有继承人，触发皇帝事件
         if = {
             limit = {
@@ -65,7 +126,7 @@ noble_rank_inheritance_on_action = {
                             limit = {
                                 OR = {                    
                                     has_government = meritocratic_government
-                                    has_government = celestial_government    # 新增天朝制
+                                    has_government = celestial_government    # 天朝制
                                 }
                                 highest_held_title_tier >= tier_empire
                                 is_independent_ruler = yes
@@ -81,7 +142,7 @@ noble_rank_inheritance_on_action = {
                     limit = {
                         OR = {                    
                             has_government = meritocratic_government
-                            has_government = celestial_government    # 新增天朝制
+                            has_government = celestial_government    # 天朝制
                         }
                         highest_held_title_tier >= tier_empire
                         is_independent_ruler = yes

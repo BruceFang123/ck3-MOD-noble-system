@@ -1,4 +1,4 @@
-# 更新贵族绰号的effect
+﻿# 更新贵族绰号的effect
 update_noble_rank_nickname_effect = {
     # 先移除所有贵族绰号
     if = {

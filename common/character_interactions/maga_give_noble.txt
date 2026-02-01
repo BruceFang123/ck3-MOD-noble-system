@@ -1,4 +1,4 @@
-# 转移爵位给儿子
+﻿# 转移爵位给儿子
 transfer_noble_rank_to_son_interaction = {
     category = interaction_category_friendly
     icon = icon_noble_title_rank

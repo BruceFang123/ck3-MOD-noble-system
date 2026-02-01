@@ -1,4 +1,4 @@
-nick_baron = {
+﻿nick_baron = {
     is_prefix = no
     
     can_get = {

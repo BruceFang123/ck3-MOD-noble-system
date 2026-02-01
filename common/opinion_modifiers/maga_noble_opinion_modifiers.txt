@@ -1,4 +1,4 @@
-# 授予/升降爵位相关
+﻿# 授予/升降爵位相关
 promoted_noble_rank_opinion = {
     opinion = 30
     monthly_prestige = 0.1
