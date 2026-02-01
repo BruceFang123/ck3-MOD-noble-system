@@ -1,0 +1,97 @@
+on_death = {
+    on_actions = {
+        noble_rank_inheritance_on_action = yes
+    }
+}
+
+noble_rank_inheritance_on_action = {
+    trigger = {
+        OR = {
+            has_trait = noble_title_rank_0
+            has_trait = noble_title_rank_1
+            has_trait = noble_title_rank_2
+            has_trait = noble_title_rank_3
+            has_trait = noble_title_rank_4
+            has_trait = noble_title_rank_5
+        }
+        is_ruler = yes
+        
+        # 必须有儿子
+        any_child = {
+            is_male = yes
+            is_alive = yes
+        }
+    }
+    
+    effect = {
+        save_scope_as = deceased_noble
+        
+        # 找到最年长的儿子作为继承人
+        ordered_child = {
+            limit = {
+                is_male = yes
+                is_alive = yes
+            }
+            order_by = age
+            position = 0
+            save_scope_as = noble_heir
+        }
+        
+        # 如果有同龄的儿子，优先长子
+        ordered_child = {
+            limit = {
+                is_male = yes
+                is_alive = yes
+                age = scope:noble_heir.age
+            }
+            order_by = birth_order
+            position = 0
+            save_scope_as = noble_heir
+        }
+        
+        # 如果有继承人，触发皇帝事件
+        if = {
+            limit = {
+                exists = scope:noble_heir
+                exists = liege
+            }
+            liege = {
+                if = {
+                    limit = {
+                        exists = top_liege
+                    }
+                    top_liege = {
+                        if = {
+                            limit = {
+                                OR = {                    
+                                    has_government = meritocratic_government
+                                    has_government = celestial_government    # 新增天朝制
+                                }
+                                highest_held_title_tier >= tier_empire
+                                is_independent_ruler = yes
+                            }
+                            trigger_event = {
+                                id = noble_rank_inheritance.0001
+                                days = 3
+                            }
+                        }
+                    }
+                }
+                else_if = {
+                    limit = {
+                        OR = {                    
+                            has_government = meritocratic_government
+                            has_government = celestial_government    # 新增天朝制
+                        }
+                        highest_held_title_tier >= tier_empire
+                        is_independent_ruler = yes
+                    }
+                    trigger_event = {
+                        id = noble_rank_inheritance.0001
+                        days = 3
+                    }
+                }
+            }
+        }
+    }
+}

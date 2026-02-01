@@ -1,0 +1,51 @@
+# 授予/升降爵位相关
+promoted_noble_rank_opinion = {
+    opinion = 30
+    monthly_prestige = 0.1
+}
+
+demoted_noble_rank_opinion = {
+    opinion = -40
+}
+
+revoked_noble_rank_opinion = {
+    opinion = -50
+}
+
+# 继承相关
+allowed_noble_rank_inheritance_opinion = {
+    opinion = 40
+    monthly_prestige = 0.05
+}
+
+demoted_noble_rank_inheritance_opinion = {
+    opinion = -25
+}
+
+denied_noble_rank_inheritance_opinion = {
+    opinion = -100
+}
+# 请求相关
+granted_noble_rank_request_opinion = {
+    opinion = 50
+}
+
+denied_noble_rank_request_opinion = {
+    opinion = -30
+}
+
+granted_promotion_request_opinion = {
+    opinion = 40
+}
+
+denied_promotion_request_opinion = {
+    opinion = -25
+}
+
+designated_as_noble_heir_opinion = {
+    opinion = 30
+}
+received_noble_rank_from_parent_opinion = {
+    opinion = 50
+    monthly_prestige = 0.1
+}

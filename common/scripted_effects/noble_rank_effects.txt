@@ -1,0 +1,54 @@
+# 更新贵族绰号的effect
+update_noble_rank_nickname_effect = {
+    # 先移除所有贵族绰号
+    if = {
+        limit = { has_nickname = nick_baron }
+        remove_nickname = yes
+    }
+    if = {
+        limit = { has_nickname = nick_viscount }
+        remove_nickname = yes
+    }
+    if = {
+        limit = { has_nickname = nick_earl }
+        remove_nickname = yes
+    }
+    if = {
+        limit = { has_nickname = nick_marquess }
+        remove_nickname = yes
+    }
+    if = {
+        limit = { has_nickname = nick_duke }
+        remove_nickname = yes
+    }
+    if = {
+        limit = { has_nickname = nick_prince }
+        remove_nickname = yes
+    }
+    
+    # 根据当前爵位添加对应绰号
+    if = {
+        limit = { has_trait = noble_title_rank_5 }
+        give_nickname = nick_prince
+    }
+    else_if = {
+        limit = { has_trait = noble_title_rank_4 }
+        give_nickname = nick_duke
+    }
+    else_if = {
+        limit = { has_trait = noble_title_rank_3 }
+        give_nickname = nick_marquess
+    }
+    else_if = {
+        limit = { has_trait = noble_title_rank_2 }
+        give_nickname = nick_earl
+    }
+    else_if = {
+        limit = { has_trait = noble_title_rank_1 }
+        give_nickname = nick_viscount
+    }
+    else_if = {
+        limit = { has_trait = noble_title_rank_0 }
+        give_nickname = nick_baron
+    }
+}

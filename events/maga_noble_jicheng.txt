@@ -1,0 +1,363 @@
+# 添加新的namespace用于继承事件
+namespace = noble_rank_inheritance
+
+# 领主决定是否允许继承爵位
+noble_rank_inheritance.0001 = {
+    type = character_event
+    title = noble_rank_inheritance.0001.title
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:deceased_noble = {
+                        has_trait = noble_title_rank_5
+                    }
+                }
+                desc = noble_rank_inheritance.0001.desc_rank_5
+            }
+            triggered_desc = {
+                trigger = {
+                    scope:deceased_noble = {
+                        has_trait = noble_title_rank_4
+                    }
+                }
+                desc = noble_rank_inheritance.0001.desc_rank_4
+            }
+            triggered_desc = {
+                trigger = {
+                    scope:deceased_noble = {
+                        has_trait = noble_title_rank_3
+                    }
+                }
+                desc = noble_rank_inheritance.0001.desc_rank_3
+            }
+            triggered_desc = {
+                trigger = {
+                    scope:deceased_noble = {
+                        has_trait = noble_title_rank_2
+                    }
+                }
+                desc = noble_rank_inheritance.0001.desc_rank_2
+            }
+            triggered_desc = {
+                trigger = {
+                    scope:deceased_noble = {
+                        has_trait = noble_title_rank_1
+                    }
+                }
+                desc = noble_rank_inheritance.0001.desc_rank_1
+            }
+            desc = noble_rank_inheritance.0001.desc_rank_0
+        }
+    }
+    
+    theme = realm
+    
+    left_portrait = {
+        character = root
+        animation = personality_bold
+    }
+    
+    right_portrait = {
+        character = scope:noble_heir
+        animation = throne_room_messenger_3
+    }
+    
+    lower_center_portrait = {
+        character = scope:deceased_noble
+        animation = death
+    }
+    
+    # 选项A：允许完全继承爵位
+    option = {
+        name = noble_rank_inheritance.0001.option.A
+        
+        scope:deceased_noble = {
+            if = {
+                limit = {
+                    has_trait = noble_title_rank_5
+                }
+                scope:noble_heir = {
+                    add_trait = noble_title_rank_5
+                }
+            }
+            else_if = {
+                limit = {
+                    has_trait = noble_title_rank_4
+                }
+                scope:noble_heir = {
+                    add_trait = noble_title_rank_4
+                }
+            }
+            else_if = {
+                limit = {
+                    has_trait = noble_title_rank_3
+                }
+                scope:noble_heir = {
+                    add_trait = noble_title_rank_3
+                }
+            }
+            else_if = {
+                limit = {
+                    has_trait = noble_title_rank_2
+                }
+                scope:noble_heir = {
+                    add_trait = noble_title_rank_2
+                }
+            }
+            else_if = {
+                limit = {
+                    has_trait = noble_title_rank_1
+                }
+                scope:noble_heir = {
+                    add_trait = noble_title_rank_1
+                }
+            }
+            else_if = {
+                limit = {
+                    has_trait = noble_title_rank_0
+                }
+                scope:noble_heir = {
+                    add_trait = noble_title_rank_0
+                }
+            }
+        }
+        
+        scope:noble_heir = {
+            update_noble_rank_nickname_effect = yes
+            
+            add_opinion = {
+                target = root
+                modifier = allowed_noble_rank_inheritance_opinion
+                years = 20
+            }
+        }
+        
+        stress_impact = {
+            vengeful = minor_stress_impact_gain
+            callous = minor_stress_impact_gain
+        }
+        
+        ai_chance = {
+            base = 100
+            
+            modifier = {
+                add = 50
+                scope:noble_heir = {
+                    opinion = {
+                        target = root
+                        value >= 50
+                    }
+                }
+            }
+            
+            modifier = {
+                add = 30
+                scope:noble_heir = {
+                    has_relation_friend = root
+                }
+            }
+            
+            modifier = {
+                add = -50
+                scope:noble_heir = {
+                    opinion = {
+                        target = root
+                        value <= 0
+                    }
+                }
+            }
+        }
+    }
+    
+    # 选项B：降一级继承
+    option = {
+        name = {
+            trigger = { 
+                scope:noble_heir = { 
+                    age < 16 
+                } 
+            }
+            text = noble_rank_inheritance.0001.option.B.1
+        }
+        name = {
+            trigger = { 
+                scope:noble_heir = { 
+                    age >= 16 
+                    age <= 35 
+                } 
+            }
+            text = noble_rank_inheritance.0001.option.B.2
+        }
+        name = {
+            trigger = { 
+                scope:noble_heir = { 
+                    age > 35 
+                } 
+            }
+            text = noble_rank_inheritance.0001.option.B.3
+        }
+        
+        scope:deceased_noble = {
+            if = {
+                limit = {
+                    has_trait = noble_title_rank_5
+                }
+                scope:noble_heir = {
+                    add_trait = noble_title_rank_4
+                }
+            }
+            else_if = {
+                limit = {
+                    has_trait = noble_title_rank_4
+                }
+                scope:noble_heir = {
+                    add_trait = noble_title_rank_3
+                }
+            }
+            else_if = {
+                limit = {
+                    has_trait = noble_title_rank_3
+                }
+                scope:noble_heir = {
+                    add_trait = noble_title_rank_2
+                }
+            }
+            else_if = {
+                limit = {
+                    has_trait = noble_title_rank_2
+                }
+                scope:noble_heir = {
+                    add_trait = noble_title_rank_1
+                }
+            }
+            else_if = {
+                limit = {
+                    has_trait = noble_title_rank_1
+                }
+                scope:noble_heir = {
+                    add_trait = noble_title_rank_0
+                }
+            }
+            # 如果原本就是男爵，则不给爵位
+        }
+        
+        scope:noble_heir = {
+            update_noble_rank_nickname_effect = yes
+            
+            add_opinion = {
+                target = root
+                modifier = demoted_noble_rank_inheritance_opinion
+                years = 15
+            }
+        }
+        
+        stress_impact = {
+            just = minor_stress_impact_gain
+        }
+        
+        ai_chance = {
+            base = 50
+            
+            modifier = {
+                add = -30
+                scope:noble_heir = {
+                    opinion = {
+                        target = root
+                        value >= 50
+                    }
+                }
+            }
+            
+            modifier = {
+                add = 30
+                scope:noble_heir = {
+                    opinion = {
+                        target = root
+                        value <= 0
+                    }
+                }
+            }
+            
+            modifier = {
+                add = 20
+                scope:noble_heir = {
+                    age < 16
+                }
+            }
+            
+            modifier = {
+                add = -20
+                has_trait = just
+            }
+        }
+    }
+    
+    # 选项C：完全剥夺爵位
+    option = {
+        name = noble_rank_inheritance.0001.option.C
+        custom_tooltip = noble_rank_inheritance.0001.option.C.tooltip
+        
+        trigger = {
+            scope:noble_heir = {
+                is_vassal_of = root
+            }
+        }
+        
+        # 不给任何爵位
+        scope:noble_heir = {
+            add_opinion = {
+                target = root
+                modifier = denied_noble_rank_inheritance_opinion
+                years = 30
+            }
+        }
+        
+        stress_impact = {
+            just = medium_stress_impact_gain
+            compassionate = medium_stress_impact_gain
+            generous = minor_stress_impact_gain
+        }
+        
+        ai_chance = {
+            base = 10
+            
+            modifier = {
+                add = 50
+                scope:noble_heir = {
+                    opinion = {
+                        target = root
+                        value <= -25
+                    }
+                }
+            }
+            
+            modifier = {
+                add = 30
+                scope:noble_heir = {
+                    has_relation_rival = root
+                }
+            }
+            
+            modifier = {
+                add = -50
+                has_trait = just
+            }
+            
+            modifier = {
+                add = -30
+                has_trait = compassionate
+            }
+            
+            modifier = {
+                add = 20
+                has_trait = callous
+            }
+            
+            modifier = {
+                add = 20
+                has_trait = vengeful
+            }
+        }
+    }
+}

@@ -1,0 +1,47 @@
+nick_baron = {
+    is_prefix = no
+    
+    can_get = {
+        has_trait = noble_title_rank_0
+    }
+}
+
+nick_viscount = {
+    is_prefix = no
+    
+    can_get = {
+        has_trait = noble_title_rank_1
+    }
+}
+
+nick_earl = {
+    is_prefix = no
+    
+    can_get = {
+        has_trait = noble_title_rank_2
+    }
+}
+
+nick_marquess = {
+    is_prefix = no
+    
+    can_get = {
+        has_trait = noble_title_rank_3
+    }
+}
+
+nick_duke = {
+    is_prefix = no
+    
+    can_get = {
+        has_trait = noble_title_rank_4
+    }
+}
+
+nick_prince = {
+    is_prefix = no
+    
+    can_get = {
+        has_trait = noble_title_rank_5
+    }
+}

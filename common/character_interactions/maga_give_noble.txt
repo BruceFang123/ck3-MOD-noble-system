@@ -1,0 +1,136 @@
+# 转移爵位给儿子
+transfer_noble_rank_to_son_interaction = {
+    category = interaction_category_friendly
+    icon = icon_noble_title_rank
+    desc = transfer_noble_rank_to_son_interaction_desc
+    
+    is_shown = {
+        # 发起者必须有贵族爵位
+        scope:actor = {
+            OR = {
+                has_trait = noble_title_rank_0
+                has_trait = noble_title_rank_1
+                has_trait = noble_title_rank_2
+                has_trait = noble_title_rank_3
+                has_trait = noble_title_rank_4
+                has_trait = noble_title_rank_5
+            }
+        }
+        
+        # 接收者必须是发起者的儿子
+        scope:recipient = {
+            is_child_of = scope:actor
+            is_male = yes
+            is_alive = yes
+        }
+    }
+    
+    is_valid_showing_failures_only = {
+        scope:actor = {
+            is_imprisoned = no
+            is_capable_adult = yes
+        }
+        
+        scope:recipient = {
+            is_alive = yes
+            NOT = { is_imprisoned = yes }
+            
+            # 儿子不能已经有爵位
+            custom_tooltip = {
+                text = son_already_has_noble_rank
+                NOT = { has_trait = noble_title_rank_0 }
+                NOT = { has_trait = noble_title_rank_1 }
+                NOT = { has_trait = noble_title_rank_2 }
+                NOT = { has_trait = noble_title_rank_3 }
+                NOT = { has_trait = noble_title_rank_4 }
+                NOT = { has_trait = noble_title_rank_5 }
+            }
+        }
+    }
+    
+    cost = {
+        influence = {
+            value = 500
+        }
+    }
+    
+    auto_accept = yes
+    
+    on_accept = {
+        scope:actor = {
+            # 保存父亲的爵位等级
+            if = {
+                limit = { has_trait = noble_title_rank_5 }
+                scope:recipient = {
+                    add_trait = noble_title_rank_5
+                }
+                remove_trait = noble_title_rank_5
+            }
+            else_if = {
+                limit = { has_trait = noble_title_rank_4 }
+                scope:recipient = {
+                    add_trait = noble_title_rank_4
+                }
+                remove_trait = noble_title_rank_4
+            }
+            else_if = {
+                limit = { has_trait = noble_title_rank_3 }
+                scope:recipient = {
+                    add_trait = noble_title_rank_3
+                }
+                remove_trait = noble_title_rank_3
+            }
+            else_if = {
+                limit = { has_trait = noble_title_rank_2 }
+                scope:recipient = {
+                    add_trait = noble_title_rank_2
+                }
+                remove_trait = noble_title_rank_2
+            }
+            else_if = {
+                limit = { has_trait = noble_title_rank_1 }
+                scope:recipient = {
+                    add_trait = noble_title_rank_1
+                }
+                remove_trait = noble_title_rank_1
+            }
+            else_if = {
+                limit = { has_trait = noble_title_rank_0 }
+                scope:recipient = {
+                    add_trait = noble_title_rank_0
+                }
+                remove_trait = noble_title_rank_0
+            }
+            
+            # 更新绰号
+            update_noble_rank_nickname_effect = yes
+        }
+        
+        scope:recipient = {
+            # 更新绰号
+            update_noble_rank_nickname_effect = yes
+            
+            add_opinion = {
+                target = scope:actor
+                modifier = received_noble_rank_from_parent_opinion
+                years = 50
+            }
+        }
+        
+        scope:actor = {
+            send_interface_toast = {
+                title = transfer_noble_rank_to_son_notification
+                left_icon = scope:recipient
+                custom_tooltip = transfer_noble_rank_to_son_effect_tooltip
+            }
+        }
+    }
+    
+    ai_potential = {
+        always = no
+    }
+    
+    ai_will_do = {
+        base = 0
+    }
+}

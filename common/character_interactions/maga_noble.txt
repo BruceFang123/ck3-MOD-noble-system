@@ -1,0 +1,358 @@
+grant_baron_rank_interaction = {
+    category = interaction_category_vassal
+    icon = icon_noble_title_rank
+    desc = grant_baron_rank_interaction_desc
+    
+    is_shown = {
+        scope:recipient = {
+            NOT = { has_trait = noble_title_rank_0 }
+            NOT = { has_trait = noble_title_rank_1 }
+            NOT = { has_trait = noble_title_rank_2 }
+            NOT = { has_trait = noble_title_rank_3 }
+            NOT = { has_trait = noble_title_rank_4 }
+            NOT = { has_trait = noble_title_rank_5 }
+        }
+        scope:actor = {
+            OR = {                    
+                has_government = meritocratic_government
+                has_government = celestial_government   # 新增天朝制
+            }
+            highest_held_title_tier >= tier_empire
+            is_independent_ruler = yes
+
+        }
+    }
+    
+    is_valid_showing_failures_only = {
+        scope:recipient = {
+            is_ruler = yes
+            target_is_liege_or_above = scope:actor
+        }
+    }
+    
+    auto_accept = yes
+    
+    on_accept = {
+        scope:recipient = {
+            add_trait = noble_title_rank_0
+            # 添加绰号
+            update_noble_rank_nickname_effect = yes
+        }
+        
+        scope:actor = {
+            send_interface_toast = {
+                title = grant_baron_rank_interaction_notification
+                left_icon = scope:recipient
+                custom_tooltip = grant_baron_rank_interaction_effect_tooltip
+            }
+        }
+    }
+    
+    ai_potential = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+}
+
+revoke_baron_rank_interaction = {
+    category = interaction_category_vassal
+    icon = icon_noble_title_rank
+    desc = revoke_baron_rank_interaction_desc
+    
+    is_shown = {
+        scope:recipient = {
+            has_trait = noble_title_rank_0
+        }
+        scope:actor = {
+            OR = {                    
+                has_government = meritocratic_government
+                has_government = celestial_government   # 新增天朝制
+            }
+            highest_held_title_tier >= tier_empire
+            is_independent_ruler = yes
+        }
+    }
+    
+    is_valid_showing_failures_only = {
+        scope:recipient = {
+            target_is_liege_or_above = scope:actor
+        }
+    }
+    
+    auto_accept = yes
+    
+    on_accept = {
+        scope:recipient = {
+            remove_trait = noble_title_rank_0
+            # 移除绰号
+            update_noble_rank_nickname_effect = yes
+            
+            add_opinion = {
+                target = scope:actor
+                modifier = revoked_noble_rank_opinion
+                years = 5
+            }
+        }
+        
+        scope:actor = {
+            send_interface_toast = {
+                title = revoke_baron_rank_interaction_notification
+                left_icon = scope:recipient
+                custom_tooltip = revoke_baron_rank_interaction_effect_tooltip
+            }
+        }
+    }
+    
+    ai_potential = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+}
+
+# 晋升爵位
+promote_noble_rank_interaction = {
+    category = interaction_category_vassal
+    icon = icon_noble_title_rank
+    desc = promote_noble_rank_interaction_desc
+    
+    is_shown = {
+        scope:actor = {
+            OR = {                    
+                has_government = meritocratic_government
+                has_government = celestial_government   # 新增天朝制
+            }
+            highest_held_title_tier >= tier_empire
+            is_independent_ruler = yes
+        }
+        scope:recipient = {
+            OR = {
+                has_trait = noble_title_rank_0
+                has_trait = noble_title_rank_1
+                has_trait = noble_title_rank_2
+                has_trait = noble_title_rank_3
+                has_trait = noble_title_rank_4
+            }
+        }
+    }
+    
+    is_valid_showing_failures_only = {
+        scope:recipient = {
+            target_is_liege_or_above = scope:actor
+        }
+    }
+    
+    auto_accept = yes
+    
+    on_accept = {
+        scope:recipient = {
+            if = {
+                limit = { has_trait = noble_title_rank_0 }
+                remove_trait = noble_title_rank_0
+                add_trait = noble_title_rank_1
+            }
+            else_if = {
+                limit = { has_trait = noble_title_rank_1 }
+                remove_trait = noble_title_rank_1
+                add_trait = noble_title_rank_2
+            }
+            else_if = {
+                limit = { has_trait = noble_title_rank_2 }
+                remove_trait = noble_title_rank_2
+                add_trait = noble_title_rank_3
+            }
+            else_if = {
+                limit = { has_trait = noble_title_rank_3 }
+                remove_trait = noble_title_rank_3
+                add_trait = noble_title_rank_4
+            }
+            else_if = {
+                limit = { has_trait = noble_title_rank_4 }
+                remove_trait = noble_title_rank_4
+                add_trait = noble_title_rank_5
+            }
+            
+            # 更新绰号
+            update_noble_rank_nickname_effect = yes
+            
+            add_opinion = {
+                target = scope:actor
+                modifier = promoted_noble_rank_opinion
+                years = 10
+            }
+        }
+        
+        scope:actor = {
+            send_interface_toast = {
+                title = promote_noble_rank_interaction_notification
+                left_icon = scope:recipient
+                custom_tooltip = promote_noble_rank_interaction_effect_tooltip
+            }
+        }
+    }
+    
+    ai_potential = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+}
+
+# 降低爵位
+demote_noble_rank_interaction = {
+    category = interaction_category_vassal
+    icon = icon_noble_title_rank
+    desc = demote_noble_rank_interaction_desc
+    
+    is_shown = {
+        scope:actor = {
+            OR = {                    
+                has_government = meritocratic_government
+                has_government = celestial_government   # 新增天朝制
+            }
+            highest_held_title_tier >= tier_empire
+            is_independent_ruler = yes
+        }
+        scope:recipient = {
+            OR = {
+                has_trait = noble_title_rank_1
+                has_trait = noble_title_rank_2
+                has_trait = noble_title_rank_3
+                has_trait = noble_title_rank_4
+                has_trait = noble_title_rank_5
+            }
+        }
+    }
+    
+    is_valid_showing_failures_only = {
+        scope:recipient = {
+            target_is_liege_or_above = scope:actor
+        }
+    }
+    
+    auto_accept = yes
+    
+    on_accept = {
+        scope:recipient = {
+            if = {
+                limit = { has_trait = noble_title_rank_5 }
+                remove_trait = noble_title_rank_5
+                add_trait = noble_title_rank_4
+            }
+            else_if = {
+                limit = { has_trait = noble_title_rank_4 }
+                remove_trait = noble_title_rank_4
+                add_trait = noble_title_rank_3
+            }
+            else_if = {
+                limit = { has_trait = noble_title_rank_3 }
+                remove_trait = noble_title_rank_3
+                add_trait = noble_title_rank_2
+            }
+            else_if = {
+                limit = { has_trait = noble_title_rank_2 }
+                remove_trait = noble_title_rank_2
+                add_trait = noble_title_rank_1
+            }
+            else_if = {
+                limit = { has_trait = noble_title_rank_1 }
+                remove_trait = noble_title_rank_1
+                add_trait = noble_title_rank_0
+            }
+            
+            # 更新绰号
+            update_noble_rank_nickname_effect = yes
+            
+            add_opinion = {
+                target = scope:actor
+                modifier = demoted_noble_rank_opinion
+                years = 10
+            }
+        }
+        
+        scope:actor = {
+            send_interface_toast = {
+                title = demote_noble_rank_interaction_notification
+                left_icon = scope:recipient
+                custom_tooltip = demote_noble_rank_interaction_effect_tooltip
+            }
+        }
+    }
+    
+    ai_potential = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+}
+
+# 用于实际指定继承人的交互
+designate_specific_noble_heir_interaction = {
+    category = interaction_category_friendly
+    
+    desc = designate_specific_noble_heir_interaction_desc
+    
+    is_shown = {
+        scope:actor = {
+            has_variable = selecting_noble_heir
+        }
+        scope:recipient = {
+            is_child_of = scope:actor
+            is_alive = yes
+        }
+    }
+    
+    is_valid_showing_failures_only = {
+        scope:recipient = {
+            is_alive = yes
+        }
+    }
+    
+    auto_accept = yes
+    
+    on_accept = {
+        scope:actor = {
+            # 移除选择模式
+            remove_variable = selecting_noble_heir
+            
+            # 保存指定的继承人
+            set_variable = {
+                name = designated_noble_heir
+                value = scope:recipient
+            }
+        }
+        
+        scope:recipient = {
+            add_opinion = {
+                target = scope:actor
+                modifier = designated_as_noble_heir_opinion
+                years = 50
+            }
+        }
+        
+        scope:actor = {
+            send_interface_toast = {
+                title = designate_specific_noble_heir_notification
+                left_icon = scope:recipient
+                custom_tooltip = designate_specific_noble_heir_effect_tooltip
+            }
+        }
+    }
+    
+    ai_potential = {
+        always = no
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+}

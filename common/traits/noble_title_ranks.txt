@@ -1,0 +1,217 @@
+# 男爵 - Baron
+noble_title_rank_0 = {
+    opposites = {
+        noble_title_rank_1
+        noble_title_rank_2
+        noble_title_rank_3
+        noble_title_rank_4
+        noble_title_rank_5
+    }
+    
+    diplomacy = 1
+    monthly_prestige = 0.5
+	monthly_influence = 0.5
+	monthly_merit = 10
+	dynasty_house_opinion = 10
+    fertility = 0.1  
+
+    
+    group = noble_title_rank
+    level = 0
+    
+    ruler_designer_cost = 20
+    
+    shown_in_ruler_designer = no
+    
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { NOT = { exists = this } }
+                desc = trait_noble_title_rank_0_desc
+            }
+            desc = trait_noble_title_rank_0_character_desc
+        }
+    }
+}
+
+# 子爵 - Viscount
+noble_title_rank_1 = {
+    opposites = {
+        noble_title_rank_0
+        noble_title_rank_2
+        noble_title_rank_3
+        noble_title_rank_4
+        noble_title_rank_5
+    }
+    
+    diplomacy = 2
+    stewardship = 1
+    monthly_prestige = 1
+	monthly_influence = 1
+	monthly_merit = 20
+	dynasty_house_opinion = 20
+    fertility = 0.2  
+    
+    group = noble_title_rank
+    level = 1
+    
+    ruler_designer_cost = 40
+    
+    shown_in_ruler_designer = no
+    
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { NOT = { exists = this } }
+                desc = trait_noble_title_rank_1_desc
+            }
+            desc = trait_noble_title_rank_1_character_desc
+        }
+    }
+}
+
+# 伯爵 - Earl/Count
+noble_title_rank_2 = {
+    opposites = {
+        noble_title_rank_0
+        noble_title_rank_1
+        noble_title_rank_3
+        noble_title_rank_4
+        noble_title_rank_5
+    }
+    
+    diplomacy = 3
+    stewardship = 1
+    monthly_prestige = 1.5
+    monthly_influence = 1.5
+	monthly_merit = 40
+    dynasty_house_opinion = 30
+	character_max_merit_level_add = 2
+    fertility = 0.3  
+    
+    group = noble_title_rank
+    level = 2
+    
+    ruler_designer_cost = 60
+    
+    shown_in_ruler_designer = no
+    
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { NOT = { exists = this } }
+                desc = trait_noble_title_rank_2_desc
+            }
+            desc = trait_noble_title_rank_2_character_desc
+        }
+    }
+}
+
+# 侯爵 - Marquess
+noble_title_rank_3 = {
+    opposites = {
+        noble_title_rank_0
+        noble_title_rank_1
+        noble_title_rank_2
+        noble_title_rank_4
+        noble_title_rank_5
+    }
+    
+    diplomacy = 4
+    monthly_prestige = 2
+	monthly_merit = 60
+	monthly_influence = 2
+    dynasty_house_opinion = 40
+	character_max_merit_level_add = 4
+    fertility = 0.4 
+    
+    group = noble_title_rank
+    level = 3
+    
+    ruler_designer_cost = 80
+    
+    shown_in_ruler_designer = no
+    
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { NOT = { exists = this } }
+                desc = trait_noble_title_rank_3_desc
+            }
+            desc = trait_noble_title_rank_3_character_desc
+        }
+    }
+}
+
+# 公爵 - Duke
+noble_title_rank_4 = {
+    opposites = {
+        noble_title_rank_0
+        noble_title_rank_1
+        noble_title_rank_2
+        noble_title_rank_3
+        noble_title_rank_5
+    }
+    
+    diplomacy = 5
+    monthly_prestige = 2.5
+	monthly_influence = 2.5
+	monthly_merit = 80
+    dynasty_house_opinion = 50
+	character_max_merit_level_add = 6
+    fertility = 0.5  
+    
+    group = noble_title_rank
+    level = 4
+    
+    ruler_designer_cost = 120
+    
+    shown_in_ruler_designer = no
+    
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { NOT = { exists = this } }
+                desc = trait_noble_title_rank_4_desc
+            }
+            desc = trait_noble_title_rank_4_character_desc
+        }
+    }
+}
+
+# 王爵 - Prince/King
+noble_title_rank_5 = {
+    opposites = {
+        noble_title_rank_0
+        noble_title_rank_1
+        noble_title_rank_2
+        noble_title_rank_3
+        noble_title_rank_4
+    }
+    
+    diplomacy = 6
+    monthly_prestige = 3
+	monthly_influence = 3
+	monthly_merit = 100
+    dynasty_house_opinion = 60
+	character_max_merit_level_add = 8
+    fertility = 0.6  
+
+    
+    group = noble_title_rank
+    level = 5
+    
+    ruler_designer_cost = 200
+    
+    shown_in_ruler_designer = no
+    
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { NOT = { exists = this } }
+                desc = trait_noble_title_rank_5_desc
+            }
+            desc = trait_noble_title_rank_5_character_desc
+        }
+    }
+}

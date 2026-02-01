@@ -1,0 +1,441 @@
+namespace = noble_rank_request
+
+# 事件1：皇帝决定是否授予男爵爵位
+noble_rank_request.0001 = {
+    type = character_event
+    title = noble_rank_request.0001.title
+    desc = noble_rank_request.0001.desc
+    
+    theme = realm
+    
+    left_portrait = {
+        character = root
+        animation = personality_bold
+    }
+    
+    right_portrait = {
+        character = scope:petitioner
+        animation = beg
+    }
+    
+    # 选项A：接受请求
+    option = {
+        name = noble_rank_request.0001.option.A
+        
+        # 获得资源
+        add_gold = 1000
+        add_prestige = 500
+        add_influence = 1000
+        
+        # 授予请求者男爵爵位
+        scope:petitioner = {
+            add_trait = noble_title_rank_0
+            update_noble_rank_nickname_effect = yes
+            
+            add_opinion = {
+                target = root
+                modifier = granted_noble_rank_request_opinion
+                years = 30
+            }
+            
+            # 通知玩家
+            trigger_event = noble_rank_request.0002
+        }
+        
+        stress_impact = {
+            greedy = minor_stress_impact_loss
+            generous = minor_stress_impact_gain
+        }
+        
+        ai_chance = {
+            base = 75
+            
+            modifier = {
+                add = 25
+                scope:petitioner = {
+                    opinion = {
+                        target = root
+                        value >= 50
+                    }
+                }
+            }
+            
+            modifier = {
+                add = 15
+                scope:petitioner = {
+                    has_relation_friend = root
+                }
+            }
+            
+            modifier = {
+                add = -50
+                scope:petitioner = {
+                    opinion = {
+                        target = root
+                        value <= 0
+                    }
+                }
+            }
+        }
+    }
+    
+    # 选项B：拒绝请求
+    option = {
+        name = noble_rank_request.0001.option.B
+        
+        scope:petitioner = {
+            # 返还一半资源
+            add_gold = 500
+            add_prestige = 250
+            add_influence = 500
+            
+            add_opinion = {
+                target = root
+                modifier = denied_noble_rank_request_opinion
+                years = 15
+            }
+            
+            # 通知玩家
+            trigger_event = noble_rank_request.0003
+        }
+        
+        stress_impact = {
+            generous = minor_stress_impact_gain
+            compassionate = minor_stress_impact_gain
+        }
+        
+        ai_chance = {
+            base = 25
+            
+            modifier = {
+                add = 50
+                scope:petitioner = {
+                    opinion = {
+                        target = root
+                        value <= 0
+                    }
+                }
+            }
+            
+            modifier = {
+                add = -25
+                has_trait = generous
+            }
+        }
+    }
+}
+
+# 事件2：玩家收到皇帝同意的通知（授予男爵）
+noble_rank_request.0002 = {
+    type = character_event
+    title = noble_rank_request.0002.title
+    desc = noble_rank_request.0002.desc
+    
+    theme = realm
+    
+    left_portrait = {
+        character = root
+        animation = happiness
+    }
+    
+    right_portrait = {
+        character = liege.top_liege
+        animation = personality_bold
+    }
+    
+    option = {
+        name = noble_rank_request.0002.option.A
+        # 欢欣鼓舞
+    }
+}
+
+# 事件3：玩家收到皇帝拒绝的通知（授予男爵）
+noble_rank_request.0003 = {
+    type = character_event
+    title = noble_rank_request.0003.title
+    desc = noble_rank_request.0003.desc
+    
+    theme = realm
+    
+    left_portrait = {
+        character = root
+        animation = sadness
+    }
+    
+    right_portrait = {
+        character = liege.top_liege
+        animation = dismissal
+    }
+    
+    option = {
+        name = noble_rank_request.0003.option.A
+        # 失望
+    }
+}
+
+# 事件4：选择继承人说明
+noble_rank_request.0004 = {
+    type = character_event
+    title = noble_rank_request.0004.title
+    desc = noble_rank_request.0004.desc
+    
+    theme = realm
+    
+    left_portrait = {
+        character = root
+        animation = personality_rational
+    }
+    
+    option = {
+        name = noble_rank_request.0004.option.A
+    }
+}
+
+# 事件5：皇帝决定是否提升爵位
+noble_rank_request.0005 = {
+    type = character_event
+    title = noble_rank_request.0005.title
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:petitioner = {
+                        has_trait = noble_title_rank_4
+                    }
+                }
+                desc = noble_rank_request.0005.desc_to_prince
+            }
+            triggered_desc = {
+                trigger = {
+                    scope:petitioner = {
+                        has_trait = noble_title_rank_3
+                    }
+                }
+                desc = noble_rank_request.0005.desc_to_duke
+            }
+            triggered_desc = {
+                trigger = {
+                    scope:petitioner = {
+                        has_trait = noble_title_rank_2
+                    }
+                }
+                desc = noble_rank_request.0005.desc_to_marquess
+            }
+            triggered_desc = {
+                trigger = {
+                    scope:petitioner = {
+                        has_trait = noble_title_rank_1
+                    }
+                }
+                desc = noble_rank_request.0005.desc_to_earl
+            }
+            desc = noble_rank_request.0005.desc_to_viscount
+        }
+    }
+    
+    theme = realm
+    
+    left_portrait = {
+        character = root
+        animation = personality_bold
+    }
+    
+    right_portrait = {
+        character = scope:petitioner
+        animation = beg
+    }
+    
+    # 选项A：接受请求
+    option = {
+        name = noble_rank_request.0005.option.A
+        
+        # 获得资源
+        add_gold = 1000
+        add_prestige = 500
+        add_influence = 1000
+        
+        # 提升请求者爵位
+        scope:petitioner = {
+            if = {
+                limit = { has_trait = noble_title_rank_0 }
+                remove_trait = noble_title_rank_0
+                add_trait = noble_title_rank_1
+            }
+            else_if = {
+                limit = { has_trait = noble_title_rank_1 }
+                remove_trait = noble_title_rank_1
+                add_trait = noble_title_rank_2
+            }
+            else_if = {
+                limit = { has_trait = noble_title_rank_2 }
+                remove_trait = noble_title_rank_2
+                add_trait = noble_title_rank_3
+            }
+            else_if = {
+                limit = { has_trait = noble_title_rank_3 }
+                remove_trait = noble_title_rank_3
+                add_trait = noble_title_rank_4
+            }
+            else_if = {
+                limit = { has_trait = noble_title_rank_4 }
+                remove_trait = noble_title_rank_4
+                add_trait = noble_title_rank_5
+            }
+            
+            update_noble_rank_nickname_effect = yes
+            
+            add_opinion = {
+                target = root
+                modifier = granted_promotion_request_opinion
+                years = 30
+            }
+            
+            # 通知玩家
+            trigger_event = noble_rank_request.0006
+        }
+        
+        stress_impact = {
+            greedy = minor_stress_impact_loss
+            generous = minor_stress_impact_gain
+        }
+        
+        ai_chance = {
+            base = 60
+            
+            modifier = {
+                add = 30
+                scope:petitioner = {
+                    opinion = {
+                        target = root
+                        value >= 50
+                    }
+                }
+            }
+            
+            modifier = {
+                add = 20
+                scope:petitioner = {
+                    has_relation_friend = root
+                }
+            }
+            
+            modifier = {
+                add = -40
+                scope:petitioner = {
+                    opinion = {
+                        target = root
+                        value <= 0
+                    }
+                }
+            }
+        }
+    }
+    
+    # 选项B：拒绝请求
+    option = {
+        name = noble_rank_request.0005.option.B
+        
+        scope:petitioner = {
+            # 返还一半资源
+            add_gold = 500
+            add_prestige = 250
+            add_influence = 500
+            
+            add_opinion = {
+                target = root
+                modifier = denied_promotion_request_opinion
+                years = 15
+            }
+            
+            # 通知玩家
+            trigger_event = noble_rank_request.0007
+        }
+        
+        stress_impact = {
+            generous = minor_stress_impact_gain
+            compassionate = minor_stress_impact_gain
+        }
+        
+        ai_chance = {
+            base = 40
+            
+            modifier = {
+                add = 40
+                scope:petitioner = {
+                    opinion = {
+                        target = root
+                        value <= 0
+                    }
+                }
+            }
+        }
+    }
+}
+
+# 事件6：玩家收到皇帝同意的通知（提升爵位）
+noble_rank_request.0006 = {
+    type = character_event
+    title = noble_rank_request.0006.title
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { has_trait = noble_title_rank_5 }
+                desc = noble_rank_request.0006.desc_prince
+            }
+            triggered_desc = {
+                trigger = { has_trait = noble_title_rank_4 }
+                desc = noble_rank_request.0006.desc_duke
+            }
+            triggered_desc = {
+                trigger = { has_trait = noble_title_rank_3 }
+                desc = noble_rank_request.0006.desc_marquess
+            }
+            triggered_desc = {
+                trigger = { has_trait = noble_title_rank_2 }
+                desc = noble_rank_request.0006.desc_earl
+            }
+            desc = noble_rank_request.0006.desc_viscount
+        }
+    }
+    
+    theme = realm
+    
+    left_portrait = {
+        character = root
+        animation = happiness
+    }
+    
+    right_portrait = {
+        character = liege.top_liege
+        animation = personality_bold
+    }
+    
+    option = {
+        name = noble_rank_request.0006.option.A
+        # 感激涕零
+    }
+}
+
+# 事件7：玩家收到皇帝拒绝的通知（提升爵位）
+noble_rank_request.0007 = {
+    type = character_event
+    title = noble_rank_request.0007.title
+    desc = noble_rank_request.0007.desc
+    
+    theme = realm
+    
+    left_portrait = {
+        character = root
+        animation = sadness
+    }
+    
+    right_portrait = {
+        character = liege.top_liege
+        animation = dismissal
+    }
+    
+    option = {
+        name = noble_rank_request.0007.option.A
+        # 遗憾失望
+    }
+}

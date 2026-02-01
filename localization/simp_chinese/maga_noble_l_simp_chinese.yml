@@ -1,0 +1,159 @@
+﻿l_simp_chinese:
+ # ========== 特质名称 ==========
+ noble_title_rank_0: "男爵"
+ noble_title_rank_1: "子爵"
+ noble_title_rank_2: "伯爵"
+ noble_title_rank_3: "侯爵"
+ noble_title_rank_4: "公爵"
+ noble_title_rank_5: "王爵"
+ trait_noble_title_rank_0: "男爵"
+ trait_noble_title_rank_1: "子爵"
+ trait_noble_title_rank_2: "伯爵"
+ trait_noble_title_rank_3: "侯爵"
+ trait_noble_title_rank_4: "公爵"
+ trait_noble_title_rank_5: "王爵"
+ 
+ # ========== 特质描述（通用）==========
+ trait_noble_title_rank_0_desc: "此角色持有男爵爵位,这是贵族的最低等级。"
+ trait_noble_title_rank_1_desc: "此角色持有子爵爵位,这是一个受人尊敬的贵族等级。"
+ trait_noble_title_rank_2_desc: "此角色持有伯爵爵位,这是一个声望显赫的贵族等级。"
+ trait_noble_title_rank_3_desc: "此角色持有侯爵爵位,这是一个高级贵族等级。"
+ trait_noble_title_rank_4_desc: "此角色持有公爵爵位,这是最高级别的贵族等级之一。"
+ trait_noble_title_rank_5_desc: "此角色持有王爵爵位,这是最高级别的贵族等级。"
+ 
+ # ========== 特质描述（角色专用）==========
+ trait_noble_title_rank_0_character_desc: "[ROOT.Char.GetFirstName]持有男爵爵位。"
+ trait_noble_title_rank_1_character_desc: "[ROOT.Char.GetFirstName]持有子爵爵位。"
+ trait_noble_title_rank_2_character_desc: "[ROOT.Char.GetFirstName]持有伯爵爵位。"
+ trait_noble_title_rank_3_character_desc: "[ROOT.Char.GetFirstName]持有侯爵爵位。"
+ trait_noble_title_rank_4_character_desc: "[ROOT.Char.GetFirstName]持有公爵爵位。"
+ trait_noble_title_rank_5_character_desc: "[ROOT.Char.GetFirstName]持有王爵爵位。"
+ 
+ # ========== 绰号 ==========
+ nick_baron: "男爵"
+ nick_viscount: "子爵"
+ nick_earl: "伯爵"
+ nick_marquess: "侯爵"
+ nick_duke: "公爵"
+ nick_prince: "王爵"
+ 
+ # ========== 角色交互 ==========
+ grant_baron_rank_interaction: "授予男爵爵位"
+ grant_baron_rank_interaction_desc: "授予此角色男爵爵位。"
+ grant_baron_rank_interaction_notification: "已授予男爵爵位"
+ grant_baron_rank_interaction_effect_tooltip: "[recipient.GetFirstName]已被授予男爵爵位。"
+ 
+ revoke_baron_rank_interaction: "收回男爵爵位"
+ revoke_baron_rank_interaction_desc: "收回此角色的男爵爵位。"
+ revoke_baron_rank_interaction_notification: "已收回男爵爵位"
+ revoke_baron_rank_interaction_effect_tooltip: "[recipient.GetFirstName]的男爵爵位已被收回。"
+ 
+ promote_noble_rank_interaction: "提升爵位"
+ promote_noble_rank_interaction_desc: "将此角色的贵族爵位提升一级。"
+ promote_noble_rank_interaction_notification: "爵位已提升"
+ promote_noble_rank_interaction_effect_tooltip: "[recipient.GetFirstName]的贵族爵位已提升一级。"
+ 
+ demote_noble_rank_interaction: "降低爵位"
+ demote_noble_rank_interaction_desc: "将此角色的贵族爵位降低一级。"
+ demote_noble_rank_interaction_notification: "爵位已降低"
+ demote_noble_rank_interaction_effect_tooltip: "[recipient.GetFirstName]的贵族爵位已降低一级。"
+ 
+# 转移爵位交互
+ transfer_noble_rank_to_son_interaction: "传爵于子"
+ transfer_noble_rank_to_son_interaction_desc: "将你的贵族爵位传给这位儿子,你将失去爵位。"
+ transfer_noble_rank_to_son_notification: "已传爵于子"
+ transfer_noble_rank_to_son_effect_tooltip: "[recipient.GetFirstName]已继承你的贵族爵位,你失去了爵位。"
+ son_already_has_noble_rank: "此子已有贵族爵位"
+ 
+ # Opinion
+ received_noble_rank_from_parent_opinion: "父亲传爵于我"
+ 
+ # ========== 继承事件 ==========
+ noble_rank_inheritance.0001.title: "贵族爵位的继承"
+ noble_rank_inheritance.0001.desc_rank_5: "[deceased_noble.GetTitledFirstName]已经逝世,生前持有王爵爵位。[deceased_noble.GetHerHis|U]长子[noble_heir.GetFirstName]希望继承这一显赫的爵位。\n\n作为至高无上的统治者,朕必须决定是否允许这一继承。"
+ noble_rank_inheritance.0001.desc_rank_4: "[deceased_noble.GetTitledFirstName]已经逝世,生前持有公爵爵位。[deceased_noble.GetHerHis|U]长子[noble_heir.GetFirstName]希望继承这一贵族爵位。\n\n作为至高无上的统治者,朕必须决定是否允许这一继承。"
+ noble_rank_inheritance.0001.desc_rank_3: "[deceased_noble.GetTitledFirstName]已经逝世,生前持有侯爵爵位。[deceased_noble.GetHerHis|U]长子[noble_heir.GetFirstName]希望继承这一爵位。\n\n作为至高无上的统治者,朕必须决定是否允许这一继承。"
+ noble_rank_inheritance.0001.desc_rank_2: "[deceased_noble.GetTitledFirstName]已经逝世,生前持有伯爵爵位。[deceased_noble.GetHerHis|U]长子[noble_heir.GetFirstName]希望继承这一爵位。\n\n作为至高无上的统治者,朕必须决定是否允许这一继承。"
+ noble_rank_inheritance.0001.desc_rank_1: "[deceased_noble.GetTitledFirstName]已经逝世,生前持有子爵爵位。[deceased_noble.GetHerHis|U]长子[noble_heir.GetFirstName]希望继承这一爵位。\n\n作为至高无上的统治者,朕必须决定是否允许这一继承。"
+ noble_rank_inheritance.0001.desc_rank_0: "[deceased_noble.GetTitledFirstName]已经逝世,生前持有男爵爵位。[deceased_noble.GetHerHis|U]长子[noble_heir.GetFirstName]希望继承这一爵位。\n\n作为至高无上的统治者,朕必须决定是否允许这一继承。"
+ noble_rank_inheritance.0001.option.A: "允许完全继承爵位。"
+ noble_rank_inheritance.0001.option.B.1: "[noble_heir.GetFirstName]太过年幼,尚缺历练。将爵位降低一级。"
+ noble_rank_inheritance.0001.option.B.2: "[noble_heir.GetFirstName]尚未证明自己的能力。将爵位降低一级。"
+ noble_rank_inheritance.0001.option.B.3: "[noble_heir.GetFirstName]缺乏其父的德行。将爵位降低一级。"
+ noble_rank_inheritance.0001.option.C: "完全剥夺贵族爵位。"
+ noble_rank_inheritance.0001.option.C.tooltip: "[noble_heir.GetFirstName]将不会继承任何贵族爵位。"
+ 
+ # ========== 失去爵位事件 ==========
+ noble_rank_loss.0001.title: "失去贵族爵位"
+ noble_rank_loss.0001.desc: "随着我的领主更替,我的贵族爵位已不再被承认。[current_top_liege.GetTitledFirstName]不奉行贤能制爵位体系,因此我的爵位已被剥夺。"
+ noble_rank_loss.0001.option.A: "时移世易..."
+ 
+ # ========== 决议 ==========
+ request_baron_rank_decision: "请求获封男爵"
+ request_baron_rank_decision_desc: "作为品级最高的贤能官员,我可向皇帝上书,请求获封男爵爵位以彰显功绩。"
+ request_baron_rank_decision_tooltip: "向皇帝请求获封男爵爵位"
+ request_baron_rank_decision_confirm: "呈递奏折"
+ 
+ designate_noble_heir_decision: "指定爵位继承人"
+ designate_noble_heir_decision_desc: "我可以指定一位子嗣继承爵位,不受寻常继承规则限制。"
+ designate_noble_heir_decision_tooltip: "指定特定子嗣继承你的贵族爵位"
+ designate_noble_heir_decision_confirm: "选择继承人"
+ 
+ request_promote_rank_decision: "请求提升爵位"
+ request_promote_rank_decision_desc: "作为品级最高的贤能官员,我可向皇帝上书,请求提升爵位以彰显功业。"
+ request_promote_rank_decision_tooltip: "向皇帝请求提升你的贵族爵位"
+ request_promote_rank_decision_confirm: "呈递奏折"
+ request_promote_rank_cooldown_check: "你近期未曾请求提升爵位"
+ 
+  # ========== 请求事件 ==========
+ noble_rank_request.0001.title: "请封男爵奏折"
+ noble_rank_request.0001.desc: "一品贤能官员[petitioner.GetTitledFirstName]上书请封男爵爵位。[petitioner.GetSheHe|U]献上厚礼以求此殊荣。\n\n朕当如何决断?"
+ noble_rank_request.0001.option.A: "准其所奏,授予男爵。"
+ noble_rank_request.0001.option.B: "驳回奏请,退还半数贡礼。"
+ 
+ noble_rank_request.0002.title: "获封男爵!"
+ noble_rank_request.0002.desc: "皇帝恩准了我的奏请,授予我男爵爵位!此乃至高荣耀,彰显了我对朝廷的功绩!"
+ noble_rank_request.0002.option.A: "臣深感荣幸!"
+ 
+ noble_rank_request.0003.title: "奏请被驳回"
+ noble_rank_request.0003.desc: "皇帝驳回了我请封男爵的奏折。半数贡礼已经退还,但失望之情难以言表。"
+ noble_rank_request.0003.option.A: "或许来日方长..."
+ 
+ noble_rank_request.0004.title: "选定继承人"
+ noble_rank_request.0004.desc: "现在可以对任意子女使用"指定为爵位继承人"交互来做出选择。"
+ noble_rank_request.0004.option.A: "明白了。"
+ noble_rank_request.0004.select_tooltip: "在30天内对你的某位子女使用该交互"
+ 
+ noble_rank_request.0005.title: "请升爵位奏折"
+ noble_rank_request.0005.desc_to_prince: "公爵、一品贤能官员[petitioner.GetTitledFirstName]上书请升王爵。[petitioner.GetSheHe|U]献上厚礼以求此至高荣耀。\n\n朕当如何决断?"
+ noble_rank_request.0005.desc_to_duke: "侯爵、一品贤能官员[petitioner.GetTitledFirstName]上书请升公爵。[petitioner.GetSheHe|U]献上厚礼以求此殊荣。\n\n朕当如何决断?"
+ noble_rank_request.0005.desc_to_marquess: "伯爵、一品贤能官员[petitioner.GetTitledFirstName]上书请升侯爵。[petitioner.GetSheHe|U]献上厚礼以求此殊荣。\n\n朕当如何决断?"
+ noble_rank_request.0005.desc_to_earl: "子爵、一品贤能官员[petitioner.GetTitledFirstName]上书请升伯爵。[petitioner.GetSheHe|U]献上厚礼以求此殊荣。\n\n朕当如何决断?"
+ noble_rank_request.0005.desc_to_viscount: "男爵、一品贤能官员[petitioner.GetTitledFirstName]上书请升子爵。[petitioner.GetSheHe|U]献上厚礼以求此殊荣。\n\n朕当如何决断?"
+ noble_rank_request.0005.option.A: "准其所奏,晋升爵位。"
+ noble_rank_request.0005.option.B: "驳回奏请,退还半数贡礼。"
+ 
+ noble_rank_request.0006.title: "晋爵成功!"
+ noble_rank_request.0006.desc_prince: "皇帝恩准了我的奏请!我已晋升为王爵,此乃朝中至高荣耀!"
+ noble_rank_request.0006.desc_duke: "皇帝恩准了我的奏请!我已晋升为公爵,身份显贵!"
+ noble_rank_request.0006.desc_marquess: "皇帝恩准了我的奏请!我已晋升为侯爵,荣耀加身!"
+ noble_rank_request.0006.desc_earl: "皇帝恩准了我的奏请!我已晋升为伯爵!"
+ noble_rank_request.0006.desc_viscount: "皇帝恩准了我的奏请!我已晋升为子爵!"
+ noble_rank_request.0006.option.A: "皇恩浩荡!"
+ 
+ noble_rank_request.0007.title: "晋爵被驳回"
+ noble_rank_request.0007.desc: "皇帝驳回了我的晋爵奏请。半数贡礼已经退还,但我必须接受这个决定。"
+ noble_rank_request.0007.option.A: "臣以现有爵位继续效忠。"
+ 
+ # ========== Opinion修正 ==========
+ promoted_noble_rank_opinion: "提升了我的贵族爵位"
+ demoted_noble_rank_opinion: "降低了我的贵族爵位"
+ revoked_noble_rank_opinion: "剥夺了我的贵族爵位"
+ allowed_noble_rank_inheritance_opinion: "允许了爵位继承"
+ demoted_noble_rank_inheritance_opinion: "降低了继承的爵位"
+ denied_noble_rank_inheritance_opinion: "拒绝了爵位继承"
+ granted_noble_rank_request_opinion: "准许了我的爵位请求"
+ denied_noble_rank_request_opinion: "驳回了我的爵位请求"
+ granted_promotion_request_opinion: "准许了我的升爵请求"
+ denied_promotion_request_opinion: "驳回了我的升爵请求"
+ designated_as_noble_heir_opinion: "被指定为爵位继承人"
